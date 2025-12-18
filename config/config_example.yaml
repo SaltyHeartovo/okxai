@@ -1,0 +1,28 @@
+# OKX AI量化交易系统配置文件模板
+# 复制此文件为 config.yaml 并填入真实的API密钥
+
+okx:
+  api_key: "your_okx_api_key"
+  secret_key: "your_okx_secret_key"
+  passphrase: "your_okx_passphrase"
+  base_url: "https://www.okx.com"  # 正式网
+  # base_url: "https://www.okx.com"  # 测试网URL（如果OKX提供测试网，请使用相应URL）
+  simulated: true  # 模拟盘标志，使用demo交易
+
+deepseek:
+  api_key: "your_deepseek_api_key"
+  model: "deepseek-reasoner"  # 使用思考模式（deepseek-reasoner），更深入的推理能力
+  # model: "deepseek-chat"     # 非思考模式（更快但推理深度较浅）
+  base_url: "https://api.deepseek.com"
+
+trading:
+  symbols: ["BTC", "ETH", "BNB", "DOGE", "TRUMP", "XRP", "SOL", "BCH", "LTC"]
+  interval: 180  # 调用AI的间隔时间（秒），默认3分钟
+  max_leverage: 20  # 最大允许杠杆倍数（AI可以在1到此值之间自主选择）
+  # AI会根据账户余额、市场波动性、风险控制等因素自主决定持仓量
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: "logs/trading.log"
+  console: true  # 是否输出到控制台
+
